@@ -2431,6 +2431,15 @@
                 if (p.kind === 'egg') {
                   this.vfx.spawnEggSplat(p.x, p.y);
                   this.audio.playEggSplat();
+                } else if (p.kind === 'moon') {
+                  this.vfx.spawnHitSpark(p.x, p.y, true, '#ffe07a');
+                  this.audio.playReflect();
+                } else if (p.kind === 'errwin') {
+                  this.vfx.spawnHitSpark(p.x, p.y, true, '#e2394a');
+                  this.audio.playMonitorSmash();
+                } else if (p.kind === 'bug') {
+                  this.vfx.spawnEggSplat(p.x, p.y);
+                  this.audio.playEggSplat();
                 } else if (p.kind === 'coffee') {
                   this.vfx.spawnCoffeeSplash(p.x, p.y);
                   this.audio.playCoffeeSplash();
@@ -2661,6 +2670,10 @@
           this.vfx.drawGoalRainFX(ctx, this.p1);
           this.vfx.drawGoalRainFX(ctx, this.ai);
         }
+        [this.p1, this.ai].forEach((f) => {
+          this.vfx.drawMoonfallFX(ctx, f);
+          this.vfx.drawBugStormFX(ctx, f);
+        });
         if (this.vfx.drawSignStormFX) {
           this.vfx.drawSignStormFX(ctx, this.p1);
           this.vfx.drawSignStormFX(ctx, this.ai);

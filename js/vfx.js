@@ -388,6 +388,35 @@
         const p = projectiles[i];
         const dir = p.vx >= 0 ? 1 : -1;
 
+        if (p.kind === 'moon') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.shadowColor = '#ffe07a';
+          ctx.shadowBlur = 18;
+          ctx.rotate(this.time * 16 * dir);
+          this._moonShape(ctx, 24);
+          ctx.restore();
+          continue;
+        }
+
+        if (p.kind === 'errwin') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(Math.sin(this.time * 16) * 0.12);
+          for (let k = 2; k >= 0; k--) this._errorWindow(ctx, -dir * k * 13, -k * 5, 1, 1 - k * 0.3);
+          ctx.restore();
+          continue;
+        }
+
+        if (p.kind === 'bug') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.scale(dir, 1);
+          this._bugShape(ctx, 1.15);
+          ctx.restore();
+          continue;
+        }
+
         if (p.kind === 'dumbbell') {
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -1929,6 +1958,144 @@
           shape: i % 2 === 0 ? 'rock' : 'spark'
         });
       }
+    }
+
+    // ---- LUNA & LUMOS
+    _moonShape(ctx, r) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0.62, Math.PI * 2 - 0.62);
+      ctx.arc(r * 0.45, 0, r * 0.72, Math.PI * 2 - 0.94, 0.94, true);
+      ctx.closePath();
+      ctx.fillStyle = '#ffe07a';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = Math.max(3, r * 0.06);
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+
+    _errorWindow(ctx, x, y, s, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.globalAlpha *= alpha;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.fillStyle = '#f3f6fa';
+      ctx.beginPath(); ctx.roundRect(-34, -23, 68, 46, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e2394a';
+      ctx.beginPath(); ctx.roundRect(-34, -23, 68, 13, 5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-18, 5, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.beginPath(); ctx.moveTo(-22, 1); ctx.lineTo(-14, 9); ctx.moveTo(-14, 1); ctx.lineTo(-22, 9); ctx.stroke();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 12px "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('LỖI!', -3, 6);
+      ctx.restore();
+    }
+
+    _bugShape(ctx, s) {
+      ctx.save();
+      ctx.scale(s, s);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 3;
+      for (let u = -1; u <= 1; u += 2) {
+        for (let i = 0; i < 3; i++) {
+          const w = Math.sin(this.time * 26 + i * 2 + u) * 3;
+          ctx.beginPath(); ctx.moveTo(0, -4 + i * 5); ctx.lineTo(u * 18, -8 + i * 8 + w); ctx.lineTo(u * 24, i * 10 + w); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#9be23c';
+      ctx.beginPath(); ctx.ellipse(0, 0, 18, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      for (let u = -1; u <= 1; u += 2) {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(u * 7, -5, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 1.8; ctx.stroke(); ctx.lineWidth = 3;
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(u * 7 + 1.5, -4.5, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    drawMoonfallFX(ctx, fighter) {
+      if (!fighter || fighter.state !== 'skill' || fighter.activeSkill !== 'skill4') return;
+      const def = fighter.getSkillDef ? fighter.getSkillDef('skill4') : null;
+      if (!def || def.ultimateType !== 'moonfall' || fighter.frame < 1 || fighter.frame > 4) return;
+      const cfg = window.MemePK.Config.ARENA;
+      const f = fighter.frame;
+      const tx = fighter.skyDropX;
+      const r = 128;
+      const k = f < 2 ? 0 : (f === 2 ? fighter.skyDropProgress : 1);
+      const fade = f === 4 ? Math.max(0, 1 - fighter.frameTimer * def.fps) : 1;
+      ctx.save();
+      ctx.fillStyle = 'rgba(8, 14, 48, ' + (0.42 * fade).toFixed(3) + ')';
+      ctx.fillRect(0, 0, cfg.WIDTH, cfg.HEIGHT);
+      ctx.save();
+      ctx.translate(tx, cfg.GROUND_Y + 2);
+      ctx.scale(1, 0.24);
+      ctx.strokeStyle = '#7ae1ff';
+      ctx.globalAlpha = 0.9 * fade;
+      ctx.lineWidth = 6;
+      ctx.setLineDash([24, 14]);
+      ctx.rotate(this.time * 2.4);
+      ctx.beginPath(); ctx.arc(0, 0, def.aoeRadius, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      if (f >= 2) {
+        ctx.globalAlpha = fade;
+        ctx.translate(tx, -r + (cfg.GROUND_Y - r * 0.82 + r) * k * k);
+        ctx.shadowColor = '#ffe07a';
+        ctx.shadowBlur = 46;
+        ctx.rotate(-0.35);
+        this._moonShape(ctx, r);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(-r * 0.62, -r * 0.18, 13, Math.PI, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-r * 0.55, r * 0.2, 17, 0.1, Math.PI - 0.5); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    drawBugStormFX(ctx, fighter) {
+      if (!fighter || fighter.state !== 'skill' || fighter.activeSkill !== 'skill4') return;
+      const def = fighter.getSkillDef ? fighter.getSkillDef('skill4') : null;
+      if (!def || def.ultimateType !== 'bugstorm' || fighter.frame < 1 || fighter.frame > 4) return;
+      const cfg = window.MemePK.Config.ARENA;
+      const tx = fighter.skyDropX;
+      ctx.save();
+      ctx.fillStyle = fighter.frame === 1 ? 'rgba(20, 30, 8, 0.35)' : 'rgba(30, 60, 8, 0.45)';
+      ctx.fillRect(0, 0, cfg.WIDTH, cfg.HEIGHT);
+      ctx.font = '700 17px Consolas, monospace';
+      ctx.fillStyle = 'rgba(155, 226, 60, 0.75)';
+      ctx.textAlign = 'left';
+      const code = ['undefined', 'NaN', 'null', 'lỗi dòng 404', 'chạy được trên máy tôi', 'TypeError', '// sửa sau', 'segfault'];
+      for (let i = 0; i < 22; i++) ctx.fillText(code[i % code.length], (i * 211) % cfg.WIDTH, (i * 97 + this.time * 520) % cfg.HEIGHT);
+      if (fighter.frame >= 2) {
+        for (let i = 0; i < 12; i++) {
+          const ph = (this.time * 2.3 + i * 0.083 * 5) % 1;
+          ctx.save();
+          ctx.translate(tx + Math.sin(i * 2.4) * def.aoeRadius * 0.9, -40 + (cfg.GROUND_Y + 30) * ph);
+          ctx.rotate(Math.sin(this.time * 9 + i) * 0.7);
+          this._bugShape(ctx, 1.1 + (i % 3) * 0.35);
+          ctx.restore();
+        }
+        ctx.strokeStyle = '#ffd60a';
+        ctx.lineWidth = 6;
+        ctx.lineJoin = 'round';
+        ctx.shadowColor = '#ffd60a';
+        ctx.shadowBlur = 20;
+        for (let b = -1; b <= 1; b++) {
+          let x = tx + b * 120;
+          ctx.beginPath(); ctx.moveTo(x, 0);
+          for (let y = 60; y <= cfg.GROUND_Y; y += 60) { x += Math.sin(y * 13.7 + b * 5 + Math.floor(this.time * 18) * 3.1) * 34; ctx.lineTo(x, y); }
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
     }
 
     drawSignStormFX(ctx, fighter) {

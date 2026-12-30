@@ -83,6 +83,7 @@
       this.comboCount = 0;
       this.comboTimer = 0;
       this.pendingShake = 0;
+      this.hpTrail = [];
     }
 
     resetForRound(spawnX, facing) {
@@ -146,6 +147,7 @@
       this.comboCount = 0;
       this.comboTimer = 0;
       this.pendingShake = 0;
+      this.hpTrail = [];
     }
 
     setAnim(name, resetFrame) {
@@ -284,6 +286,7 @@
         else if (def.sfx === 'politebow') audio.playPoliteParry();
         else if (def.sfx === 'tornado' && audio.playTornado) audio.playTornado();
         else if (def.sfx === 'soccerkick' && audio.playSoccerKick) audio.playSoccerKick();
+        else if (def.sfx === 'moon') audio.playSpiritSlash();
         else if (def.sfx === 'shieldup') {
           if (audio.playShieldUp) audio.playShieldUp();
         }
@@ -308,7 +311,7 @@
           vfx.spawnFeatherBurst(this.x, this.y, this.facing);
         } else audio.playHammerJump();
       } else if (skillKey === 'skill4') {
-        if (def.ultimateType === 'skydrop' || def.ultimateType === 'okstamp' || def.ultimateType === 'duckstampede' || def.ultimateType === 'bsod' || def.ultimateType === 'carrotmeteor' || def.ultimateType === 'lizardspam' || def.ultimateType === 'timestop' || def.ultimateType === 'blizzard' || def.ultimateType === 'duckmarch' || def.ultimateType === 'carrotbarrage' || def.ultimateType === 'soryegeton' || def.ultimateType === 'goalrain' || def.ultimateType === 'signstorm') {
+        if (def.ultimateType === 'skydrop' || def.ultimateType === 'okstamp' || def.ultimateType === 'duckstampede' || def.ultimateType === 'bsod' || def.ultimateType === 'carrotmeteor' || def.ultimateType === 'lizardspam' || def.ultimateType === 'timestop' || def.ultimateType === 'blizzard' || def.ultimateType === 'duckmarch' || def.ultimateType === 'carrotbarrage' || def.ultimateType === 'soryegeton' || def.ultimateType === 'goalrain' || def.ultimateType === 'signstorm' || def.ultimateType === 'moonfall' || def.ultimateType === 'bugstorm') {
           const arena = root.MemePK.Config.ARENA;
           const targetX = opponent ? opponent.x : (this.x + this.facing * 240);
           this.skyDropX = Math.max(arena.LEFT_BOUND + 60, Math.min(arena.RIGHT_BOUND - 60, targetX));
@@ -322,6 +325,8 @@
           else if (def.ultimateType === 'soryegeton' && audio.playMastery7) audio.playMastery7();
           else if (def.ultimateType === 'goalrain' && audio.playVarWhistle) audio.playVarWhistle();
           else if (def.ultimateType === 'signstorm' && audio.playSignStorm) audio.playSignStorm();
+          else if (def.ultimateType === 'moonfall') audio.playTimeStopCharge();
+          else if (def.ultimateType === 'bugstorm') audio.playBsodCharge();
           else audio.playBuddhaCharge();
         } else if (def.ultimateType === 'seriouspunch') {
           audio.playSeriousCharge();
@@ -467,6 +472,12 @@
         }
       }
       if (this.invulnTimer > 0) this.invulnTimer = Math.max(0, this.invulnTimer - dt);
+      const undoDef = this.getSkillDef('skill3');
+      if (undoDef && undoDef.undoSeconds) {
+        this.hpTrail.push({ hp: this.hp, left: undoDef.undoSeconds });
+        for (let i = 0; i < this.hpTrail.length; i++) this.hpTrail[i].left -= dt;
+        while (this.hpTrail.length && this.hpTrail[0].left <= 0) this.hpTrail.shift();
+      }
       if (this.flashTimer > 0) this.flashTimer = Math.max(0, this.flashTimer - dt);
       if (this.confuseTimer > 0) {
         this.confuseTimer = Math.max(0, this.confuseTimer - dt);
@@ -583,9 +594,9 @@
         }
 
         if (this.activeSkill === 'skill4') {
-          if ((def.ultimateType === 'skydrop' || def.ultimateType === 'okstamp' || def.ultimateType === 'duckstampede' || def.ultimateType === 'bsod' || def.ultimateType === 'carrotmeteor') && this.frame === 2) {
+          if ((def.ultimateType === 'skydrop' || def.ultimateType === 'okstamp' || def.ultimateType === 'duckstampede' || def.ultimateType === 'bsod' || def.ultimateType === 'carrotmeteor' || def.ultimateType === 'moonfall') && this.frame === 2) {
             this.skyDropProgress = Math.min(1, this.skyDropProgress + dt * 6.5);
-          } else if ((def.ultimateType === 'lizardspam' || def.ultimateType === 'soryegeton' || def.ultimateType === 'goalrain' || def.ultimateType === 'signstorm') && opponent) {
+          } else if ((def.ultimateType === 'lizardspam' || def.ultimateType === 'soryegeton' || def.ultimateType === 'goalrain' || def.ultimateType === 'signstorm' || def.ultimateType === 'bugstorm') && opponent) {
             const arena = root.MemePK.Config.ARENA;
             this.skyDropX = Math.max(arena.LEFT_BOUND + 60, Math.min(arena.RIGHT_BOUND - 60, opponent.x));
           } else if (this.frame === 2 || this.frame === 3) {
@@ -779,6 +790,7 @@
         if (def.sfx === 'slipper') audio.playSlipperSlap();
         else if (def.sfx === 'tornado' && audio.playTornado) audio.playTornado();
         else if (def.sfx === 'soccerkick' && audio.playSoccerKick) audio.playSoccerKick();
+        else if (def.sfx === 'moon') audio.playSpiritSlash();
       } else if (skillKey === 'skill1' && frameIdx === 3 && def.spawnsTailTrap) {
         this.pendingProjectile = {
           ownerId: this.id,
@@ -893,11 +905,25 @@
           else if (pKind === 'coffee') audio.playCoffeeThrow();
           else if (pKind === 'carrot') audio.playCarrotThrow();
           else if (pKind === 'buttonmine') audio.playMineDrop();
+          else if (pKind === 'errwin') audio.playKeySmash();
+          else if (pKind === 'bug') audio.playLizardBoop();
           else if (pKind === 'vortexhat') { if (audio.playHatVortex) audio.playHatVortex(); }
           else audio.playBrickThrow();
         } else if (def.type !== 'projectile' && frameIdx === 2) {
           vfx.spawnWaterBurst(this.x + this.facing * 75, this.y - 96, this.facing);
         }
+      } else if (skillKey === 'skill3' && frameIdx === 2 && def.undoSeconds) {
+        // Ctrl+Z: lấy lại máu đã mất trong vài giây gần nhất (không vượt quá undoCap)
+        const past = this.hpTrail.length ? this.hpTrail[0].hp : this.hp;
+        const back = Math.min(def.undoCap || 120, Math.max(0, Math.round(past - this.hp)));
+        if (back > 0) {
+          this.hp = Math.min(this.maxHp, this.hp + back);
+          this.hpTrail.length = 0;
+        }
+        vfx.spawnFloatingText(this.x, this.y - 205, back > 0 ? 'HOÀN TÁC +' + back + ' HP! ↩️' : 'CHƯA CÓ GÌ ĐỂ HOÀN TÁC', '#17c9ea', 1.25);
+        vfx.spawnPortalBurst(this.x, this.y - 88);
+        audio.playPoliteTeleport();
+        this.pendingShake = 6;
       } else if (skillKey === 'skill3' && frameIdx === 1 && def.airLift) {
         this.vy = def.airLift;
         this.y = Math.min(this.y, groundY - 4);
@@ -1022,6 +1048,28 @@
           } else if (frameIdx === 5) {
             vfx.spawnFloatingText(this.x, this.y - 175, '0/10 RỒI!! ♿', '#cbd5e1', 1.1);
           }
+        } else if (def.ultimateType === 'moonfall') {
+          if (frameIdx === 2) {
+            this.skyDropProgress = 0.05;
+            vfx.spawnFloatingText(this.x + this.facing * 24, this.y - 205, 'TRĂNG ƠI, RƠI ĐI!', '#7ae1ff', 1.2);
+          } else if (frameIdx === 3) {
+            this.skyDropProgress = 1;
+            audio.playCarrotMeteorSlam();
+            vfx.spawnBuddhaImpact(this.skyDropX, groundY, '#ffe07a');
+            vfx.spawnFloatingText(this.skyDropX, groundY - 215, 'RẦM! 🌙', '#ffe07a', 1.45);
+            this.pendingShake = 24;
+          }
+        } else if (def.ultimateType === 'bugstorm') {
+          if (frameIdx === 1) {
+            vfx.spawnFloatingText(this.x, this.y - 195, 'LỠ BẤM ENTER... ⌨️', '#ffd60a', 1.2);
+          } else if (frameIdx >= 2 && frameIdx <= 4) {
+            if (frameIdx === 2) audio.playBsodCrash(); else audio.playLizardButtonMash();
+            vfx.spawnLizardChaosBurst(this.skyDropX, groundY, frameIdx === 3 ? '#9be23c' : '#ffd60a');
+            if (frameIdx === 2) vfx.spawnFloatingText(this.skyDropX, groundY - 220, 'BÃO BUG!! 🐛', '#9be23c', 1.4);
+            this.pendingShake = 18;
+          } else if (frameIdx === 5) {
+            vfx.spawnFloatingText(this.x, this.y - 175, 'không phải tôi...', '#cbd5e1', 1.0);
+          }
         } else if (def.ultimateType === 'skydrop') {
           if (frameIdx === 2) {
             this.skyDropProgress = 0.05;
@@ -1124,7 +1172,7 @@
       if (!def || def.type === 'projectile') return null;
       if (def.activeFrames.indexOf(this.frame) === -1) return null;
 
-      if (def.ultimateType === 'skydrop' || def.ultimateType === 'okstamp' || def.ultimateType === 'duckstampede' || def.ultimateType === 'duckmarch' || def.ultimateType === 'bsod' || def.ultimateType === 'carrotmeteor' || def.ultimateType === 'carrotbarrage' || def.ultimateType === 'blizzard' || def.ultimateType === 'lizardspam' || def.ultimateType === 'timestop' || def.ultimateType === 'soryegeton' || def.ultimateType === 'goalrain' || def.ultimateType === 'signstorm') {
+      if (def.ultimateType === 'skydrop' || def.ultimateType === 'okstamp' || def.ultimateType === 'duckstampede' || def.ultimateType === 'duckmarch' || def.ultimateType === 'bsod' || def.ultimateType === 'carrotmeteor' || def.ultimateType === 'carrotbarrage' || def.ultimateType === 'blizzard' || def.ultimateType === 'lizardspam' || def.ultimateType === 'timestop' || def.ultimateType === 'soryegeton' || def.ultimateType === 'goalrain' || def.ultimateType === 'signstorm' || def.ultimateType === 'moonfall' || def.ultimateType === 'bugstorm') {
         const groundY = root.MemePK.Config.ARENA.GROUND_Y;
         const r = def.aoeRadius || 155;
         return {
@@ -1377,7 +1425,7 @@
       const label = skillDef.isUltimate ? ('-' + dmg + '!') : ('-' + dmg);
       const textCol = skillDef.isUltimate ? '#ffe85c' : (isHeavy ? '#ff9d47' : '#ffffff');
       vfx.spawnFloatingText(this.x, this.y - 175, label, textCol, isHeavy ? 1.25 : 1.0);
-      if (skillDef.floatingWord === 'BONK!' || skillDef.floatingWord === 'BỐP!' || skillDef.floatingWord === 'VỠ MÀN!' || skillDef.floatingWord === 'XOÁY!' || skillDef.floatingWord === 'RỤNG ĐUÔI!' || skillDef.floatingWord === 'BẪY ĐUÔI!' || skillDef.floatingWord === 'KÉO LẠI!!' || skillDef.floatingWord === 'XIN LỖI Ạ!' || skillDef.floatingWord === 'À HÚ! 🙂' || skillDef.floatingWord === 'MỜI TRÀ ☕') {
+      if (skillDef.floatingWord === 'BONK!' || skillDef.floatingWord === 'BỐP!' || skillDef.floatingWord === 'VỠ MÀN!' || skillDef.floatingWord === 'XOÁY!' || skillDef.floatingWord === 'RỤNG ĐUÔI!' || skillDef.floatingWord === 'BẪY ĐUÔI!' || skillDef.floatingWord === 'KÉO LẠI!!' || skillDef.floatingWord === 'XIN LỖI Ạ!' || skillDef.floatingWord === 'À HÚ! 🙂' || skillDef.floatingWord === 'MỜI TRÀ ☕' || skillDef.floatingWord === 'SỬA NÈ!' || skillDef.floatingWord === 'ERROR!') {
         vfx.spawnFloatingText(this.x, this.y - 200, skillDef.floatingWord, skillDef.color || '#fde047', 1.3);
       }
       audio.playHit(isHeavy);

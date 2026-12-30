@@ -53,12 +53,11 @@ const players = new Map(); // playerId -> playerObj
 const rooms = new Map();   // code -> roomObj
 const matchQueue = [];     // array of playerIds waiting for quick match
 const botQueueTimers = new Map(); // playerId -> timeout handle
-let simOnlineBase = 20 + Math.floor(Math.random() * 11); // 20..30 + real players
 let nextPlayerSeq = 1;
 const startedAt = Date.now();
 
 function getDisplayOnlineCount() {
-  return simOnlineBase + players.size;
+  return players.size; // chỉ đếm người thật đang kết nối
 }
 
 function getBotMatchDelayMs() {
@@ -67,7 +66,7 @@ function getBotMatchDelayMs() {
 }
 
 function pickRandomBotName() {
-  return BOT_PLAYER_NAMES[Math.floor(Math.random() * BOT_PLAYER_NAMES.length)];
+  return '🤖 ' + BOT_PLAYER_NAMES[Math.floor(Math.random() * BOT_PLAYER_NAMES.length)]; // ghi rõ là máy
 }
 
 function clearBotTimers(room) {
@@ -174,13 +173,6 @@ function broadcastStats() {
     send(p, payload);
   }
 }
-
-const simOnlineDriftTimer = setInterval(() => {
-  const delta = Math.floor(Math.random() * 3) - 1; // -1, 0, +1
-  simOnlineBase = Math.max(20, Math.min(30, simOnlineBase + delta));
-  if (players.size > 0) broadcastStats();
-}, 30000);
-if (simOnlineDriftTimer.unref) simOnlineDriftTimer.unref();
 
 function removeFromQueue(playerId) {
   const idx = matchQueue.indexOf(playerId);

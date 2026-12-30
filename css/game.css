@@ -1745,7 +1745,7 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 5px 10px;
+  padding: 5px 300px 5px 10px; /* chừa chỗ cho hàng nút nổi góc phải, trước đây che mất nút độ khó */
   border-radius: 12px;
   background: rgba(8, 12, 24, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1931,7 +1931,7 @@ kbd {
 
 .cs-roster-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 4px;
 }
 
@@ -2432,7 +2432,7 @@ kbd {
 
 .sim-controls-row {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
 }
 

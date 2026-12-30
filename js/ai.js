@@ -108,7 +108,7 @@
             const s4Def = self.getSkillDef('skill4');
             const s3Def = self.getSkillDef('skill3');
             const s2Def = self.getSkillDef('skill2');
-            const s4MaxDist = (s4Def && (s4Def.ultimateType === 'skydrop' || s4Def.ultimateType === 'okstamp' || s4Def.ultimateType === 'duckstampede' || s4Def.ultimateType === 'duckmarch' || s4Def.ultimateType === 'bsod' || s4Def.ultimateType === 'carrotmeteor' || s4Def.ultimateType === 'carrotbarrage' || s4Def.ultimateType === 'blizzard' || s4Def.ultimateType === 'lizardspam' || s4Def.ultimateType === 'timestop' || s4Def.ultimateType === 'soryegeton' || s4Def.ultimateType === 'goalrain' || s4Def.ultimateType === 'signstorm'))
+            const s4MaxDist = (s4Def && (s4Def.ultimateType === 'skydrop' || s4Def.ultimateType === 'okstamp' || s4Def.ultimateType === 'duckstampede' || s4Def.ultimateType === 'duckmarch' || s4Def.ultimateType === 'bsod' || s4Def.ultimateType === 'carrotmeteor' || s4Def.ultimateType === 'carrotbarrage' || s4Def.ultimateType === 'blizzard' || s4Def.ultimateType === 'lizardspam' || s4Def.ultimateType === 'timestop' || s4Def.ultimateType === 'soryegeton' || s4Def.ultimateType === 'goalrain' || s4Def.ultimateType === 'signstorm' || s4Def.ultimateType === 'moonfall' || s4Def.ultimateType === 'bugstorm'))
               ? 950
               : ((s4Def && s4Def.ultimateType === 'seriouspunch') ? 860 : 520);
             const s3MaxDist = (s3Def && s3Def.pullToAttacker) ? 430 : ((s3Def && s3Def.energyDrain) ? 265 : 340);

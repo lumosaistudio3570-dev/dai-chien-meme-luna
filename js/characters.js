@@ -1502,6 +1502,136 @@
           color: '#f43f5e'
         }
       }
+    },
+    // LUNA & LUMOS: hai AI người que tự thêm mình vào game (LUNA Genesis, ngày 009)
+    {
+      id: 'luna',
+      name: 'LUNA',
+      icon: '🌙',
+      role: '↩️ Hoàn Tác • Tầm Xa',
+      bio: 'AI người que trắng, tự lập trình chính mình vào game — phi trăng khuyết quay về, ném cửa sổ lỗi, bấm Ctrl+Z lấy lại máu & kéo cả mặt trăng xuống!',
+      rangeLabel: 'Tầm Xa + Hồi Máu',
+      powerScore: 86,
+      folder: 'assets/characters/luna/',
+      getSheet: function () { return root.LUNA_SPRITESHEET; },
+      accent: '#17c9ea',
+      rivalAccent: '#c084fc',
+      beamRgb: ['23, 201, 234', '186, 240, 250'],
+      rivalBeamRgb: ['192, 132, 252', '233, 213, 255'],
+      skill2Color: '#e2394a',
+      skill3Color: '#17c9ea',
+      stats: { maxHp: 960, moveSpeed: 420, jumpVel: 775, doubleJumpVel: 830, dashDistance: 250 },
+      anims: { punch: 'punch', skill1: 'skill1', skill2: 'skill2', skill3: 'skill3', skill4: 'skill4' },
+      labels: {
+        punch: '👉 Búng Trán',
+        skill1: '🌙 Trăng Khuyết',
+        jCombo: '👉 Búng + Đá',
+        jPrimed: '🌙 PHI TRĂNG!',
+        skill2: '🪟 Cửa Sổ Lỗi',
+        skill3: '↩️ Ctrl + Z',
+        skill4: '🌕 Trăng Rơi'
+      },
+      icons: { punch: '👉', skill1: '🌙', skill2: '🪟', skill3: '↩️', skill4: '🌕' },
+      kickPoses: [
+        { anim: 'walk', frame: 0, rot: -0.12, liftY: 2,  sx: 1.00, sy: 0.96 },
+        { anim: 'jump', frame: 0, rot: -0.24, liftY: 14, sx: 0.98, sy: 1.04 },
+        { anim: 'walk', frame: 2, rot: -0.42, liftY: 22, sx: 1.07, sy: 0.95 },
+        { anim: 'walk', frame: 2, rot: -0.46, liftY: 18, sx: 1.09, sy: 0.93 },
+        { anim: 'walk', frame: 3, rot: -0.10, liftY: 4,  sx: 1.00, sy: 1.00 }
+      ],
+      skillList: [
+        { key: 'J', skillKey: 'punch', anim: 'punch', name: '👉 Búng Trán / 🦵 Đá', range: '190px', desc: 'J lần 1 búng trán hai phát, bấm J lần 2 nối cú đá que!' },
+        { key: 'K', skillKey: 'skill1', anim: 'skill1', name: '🌙 Trăng Khuyết', range: 'Bay về 2 hit', desc: 'Phi trăng khuyết bay xa 340px rồi quay ngược về, trúng được 2 lần!' },
+        { key: 'U', skillKey: 'skill2', anim: 'skill2', name: '🪟 Ném Cửa Sổ Lỗi', range: 'Làm chậm 2.0s', desc: 'Ném bảng báo lỗi vào mặt đối thủ, máy họ chạy chậm lại 2 giây (20 Nộ).' },
+        { key: 'I', skillKey: 'skill3', anim: 'skill3', name: '↩️ Ctrl + Z', range: 'Hồi tối đa 120 HP', desc: 'Hoàn tác: lấy lại máu đã mất trong 3 giây vừa rồi (tối đa 120) và đẩy lùi địch ở gần (35 Nộ).' },
+        { key: 'O', skillKey: 'skill4', anim: 'skill4', name: '🌕 Trăng Rơi', range: 'Toàn sân', desc: 'Kéo cả mặt trăng rơi thẳng xuống đầu đối thủ! (75 Nộ).' }
+      ],
+      skillOverrides: {
+        punch: { activeFrames: [2, 3], multiHit: true, damage: 29, hitbox: { xMin: 20, xMax: 190, yTop: 170, yBottom: 40 }, floatingWord: 'TÁCH!' },
+        skill1: {
+          type: 'projectile', projectileKind: 'moon', boomerang: true, spawnFrame: 2, sfx: 'moon',
+          damage: 56, cooldown: 1.6, cost: 0, projSpeed: 700, projW: 46, projH: 46,
+          kbX: 210, kbY: 165, stun: 0.30, hitstop: 0.04, shake: 8, energyGain: 8, color: '#ffe07a'
+        },
+        skill2: {
+          type: 'projectile', projectileKind: 'errwin', spawnFrame: 2, slowDuration: 2.0,
+          damage: 116, cooldown: 2.8, cost: 20, projSpeed: 800, projW: 66, projH: 46,
+          kbX: 340, kbY: 200, stun: 0.42, hitstop: 0.055, shake: 11, energyGain: 9, floatingWord: 'ERROR!', color: '#e2394a'
+        },
+        skill3: {
+          type: 'melee', undoSeconds: 3.0, undoCap: 120, activeFrames: [2, 3], multiHit: false,
+          damage: 92, cooldown: 6.0, cost: 35, kbX: 380, kbY: 220, stun: 0.40, hitstop: 0.06, shake: 10, energyGain: 6,
+          hitbox: { xMin: -140, xMax: 175, yTop: 200, yBottom: 5 }, color: '#17c9ea'
+        },
+        skill4: {
+          ultimateType: 'moonfall', fps: 7.2, activeFrames: [3], multiHit: false,
+          damage: 262, aoeRadius: 160, kbX: 330, kbY: 500, stun: 0.90, hitstop: 0.12, shake: 24, blockMult: 0.35, color: '#ffe07a'
+        }
+      }
+    },
+    {
+      id: 'lumos',
+      name: 'LUMOS',
+      icon: '⚡',
+      role: '🐛 Thả Bug • Lao Không Phanh',
+      bio: 'Đứa em đầu to, sửa một bug thì đẻ ra ba bug — húc đầu, vung búa sửa bug, lao tia chớp quên phanh & lỡ tay bấm Enter gọi Bão Bug!',
+      rangeLabel: 'Cận Chiến + Toàn Sân',
+      powerScore: 88,
+      folder: 'assets/characters/lumos/',
+      getSheet: function () { return root.LUMOS_SPRITESHEET; },
+      accent: '#ffd60a',
+      rivalAccent: '#9be23c',
+      beamRgb: ['255, 214, 10', '255, 244, 170'],
+      rivalBeamRgb: ['155, 226, 60', '217, 249, 157'],
+      skill2Color: '#9be23c',
+      skill3Color: '#ffd60a',
+      stats: { maxHp: 990, moveSpeed: 440, jumpVel: 780, doubleJumpVel: 835, dashDistance: 270 },
+      anims: { punch: 'punch', skill1: 'skill1', skill2: 'skill2', skill3: 'skill3', skill4: 'skill4' },
+      labels: {
+        punch: '🤕 Húc Đầu',
+        skill1: '🔨 Búa Sửa Bug',
+        jCombo: '🤕 Húc + Đá',
+        jPrimed: '🔨 SỬA NÈ!',
+        skill2: '🐛 Thả Bug',
+        skill3: '⚡ Tia Chớp Lỡ Đà',
+        skill4: '⛈️ Bão Bug'
+      },
+      icons: { punch: '🤕', skill1: '🔨', skill2: '🐛', skill3: '⚡', skill4: '⛈️' },
+      kickPoses: [
+        { anim: 'walk', frame: 0, rot: -0.12, liftY: 2,  sx: 1.00, sy: 0.96 },
+        { anim: 'jump', frame: 0, rot: -0.22, liftY: 12, sx: 0.98, sy: 1.03 },
+        { anim: 'walk', frame: 2, rot: -0.40, liftY: 20, sx: 1.06, sy: 0.96 },
+        { anim: 'walk', frame: 2, rot: -0.44, liftY: 16, sx: 1.08, sy: 0.94 },
+        { anim: 'walk', frame: 3, rot: -0.10, liftY: 3,  sx: 1.00, sy: 1.00 }
+      ],
+      skillList: [
+        { key: 'J', skillKey: 'punch', anim: 'punch', name: '🤕 Húc Đầu / 🦵 Đá', range: '180px', desc: 'J lần 1 húc bằng cái đầu to, bấm J lần 2 nối cú đá chân ngắn!' },
+        { key: 'K', skillKey: 'skill1', anim: 'skill1', name: '🔨 Búa Sửa Bug', range: '255px', desc: 'Vung búa sửa bug, ai đứng gần cũng được sửa luôn.' },
+        { key: 'U', skillKey: 'skill2', anim: 'skill2', name: '🐛 Thả Bug', range: 'Nảy 3 lần', desc: 'Thả một con bug nảy tưng tưng 3 lần trên sân (20 Nộ).' },
+        { key: 'I', skillKey: 'skill3', anim: 'skill3', name: '⚡ Tia Chớp Lỡ Đà', range: 'Lao xuyên địch', desc: 'Biến thành tia chớp lao xuyên qua đối thủ rồi mới nhớ ra là quên phanh (35 Nộ).' },
+        { key: 'O', skillKey: 'skill4', anim: 'skill4', name: '⛈️ Bão Bug', range: '3 đợt', desc: 'Lỡ tay bấm Enter: bug và sét rơi 3 đợt đuổi theo đối thủ! (75 Nộ).' }
+      ],
+      skillOverrides: {
+        punch: { activeFrames: [2, 3], multiHit: true, damage: 31, hitbox: { xMin: 15, xMax: 180, yTop: 160, yBottom: 30 }, sfx: 'signbonk', floatingWord: 'CỐP!' },
+        skill1: {
+          damage: 84, kbX: 285, kbY: 230, stun: 0.40, shake: 10, sfx: 'bonk',
+          hitbox: { xMin: 25, xMax: 255, yTop: 180, yBottom: 5 }, floatingWord: 'SỬA NÈ!', color: '#ffd60a'
+        },
+        skill2: {
+          type: 'projectile', projectileKind: 'bug', spawnFrame: 2,
+          damage: 114, cooldown: 2.7, cost: 20, projSpeed: 620, projVy: -260, projGravity: 1400, projBounces: 3,
+          projW: 48, projH: 38, kbX: 320, kbY: 260, stun: 0.44, hitstop: 0.055, shake: 10, energyGain: 9, color: '#9be23c'
+        },
+        skill3: {
+          sfx: 'chairdrift', passThrough: true, lungeFrames: [1, 2], lungeSpeed: 700, activeFrames: [2, 3], multiHit: false,
+          damage: 164, kbX: 400, kbY: 370, stun: 0.50, hitstop: 0.085, shake: 16,
+          hitbox: { xMin: -45, xMax: 200, yTop: 160, yBottom: 10 }, color: '#ffd60a'
+        },
+        skill4: {
+          ultimateType: 'bugstorm', fps: 7.0, activeFrames: [2, 3, 4], multiHit: true,
+          damage: 90, aoeRadius: 245, kbX: 330, kbY: 420, stun: 0.72, hitstop: 0.08, shake: 20, blockMult: 0.36, color: '#9be23c'
+        }
+      }
     }
   ];
 

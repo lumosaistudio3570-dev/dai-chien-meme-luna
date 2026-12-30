@@ -252,12 +252,12 @@
       if (actionKey === 'skill3') {
         if (this.charId === 'lizard') return 680;
         if (this.charId === 'beluga') return 580;
-        const isRush = this.charId === 'panda' || this.charId === 'flork' || this.charId === 'doge' || this.charId === 'duck' || this.charId === 'stork' || this.charId === 'carrot';
+        const isRush = this.charId === 'panda' || this.charId === 'flork' || this.charId === 'doge' || this.charId === 'duck' || this.charId === 'stork' || this.charId === 'carrot' || this.charId === 'lumos';
         return isRush ? 640 : 570;
       }
       if (actionKey === 'skill4') {
         if (s4Def && s4Def.ultimateType === 'timestop') return 760;
-        if (s4Def && (s4Def.ultimateType === 'skydrop' || s4Def.ultimateType === 'okstamp' || s4Def.ultimateType === 'duckstampede' || s4Def.ultimateType === 'bsod' || s4Def.ultimateType === 'carrotmeteor' || s4Def.ultimateType === 'lizardspam' || s4Def.ultimateType === 'soryegeton' || s4Def.ultimateType === 'goalrain' || s4Def.ultimateType === 'signstorm')) return 840;
+        if (s4Def && (s4Def.ultimateType === 'skydrop' || s4Def.ultimateType === 'okstamp' || s4Def.ultimateType === 'duckstampede' || s4Def.ultimateType === 'bsod' || s4Def.ultimateType === 'carrotmeteor' || s4Def.ultimateType === 'lizardspam' || s4Def.ultimateType === 'soryegeton' || s4Def.ultimateType === 'goalrain' || s4Def.ultimateType === 'signstorm' || s4Def.ultimateType === 'moonfall' || s4Def.ultimateType === 'bugstorm')) return 840;
         if (s4Def && s4Def.ultimateType === 'seriouspunch') return 860;
         return 790;
       }
@@ -586,6 +586,15 @@
                 if (p.kind === 'egg') {
                   this.vfx.spawnEggSplat(p.x, p.y);
                   this.audio.playEggSplat();
+                } else if (p.kind === 'moon') {
+                  this.vfx.spawnHitSpark(p.x, p.y, true, '#ffe07a');
+                  this.audio.playReflect();
+                } else if (p.kind === 'errwin') {
+                  this.vfx.spawnHitSpark(p.x, p.y, true, '#e2394a');
+                  this.audio.playMonitorSmash();
+                } else if (p.kind === 'bug') {
+                  this.vfx.spawnEggSplat(p.x, p.y);
+                  this.audio.playEggSplat();
                 } else if (p.kind === 'coffee') {
                   this.vfx.spawnCoffeeSplash(p.x, p.y);
                   this.audio.playCoffeeSplash();
@@ -790,6 +799,8 @@
       if (this.vfx.drawSoryeGeTonFX) this.vfx.drawSoryeGeTonFX(ctx, this.hero);
       if (this.vfx.drawGoalRainFX) this.vfx.drawGoalRainFX(ctx, this.hero);
       if (this.vfx.drawSignStormFX) this.vfx.drawSignStormFX(ctx, this.hero);
+      this.vfx.drawMoonfallFX(ctx, this.hero);
+      this.vfx.drawBugStormFX(ctx, this.hero);
       this.vfx.drawTongueHookFX(ctx, this.hero);
       this.vfx.drawLizardSpamFX(ctx, this.hero);
       this.vfx.drawTimeStopOverlay(ctx, this.hero, this.dummy);

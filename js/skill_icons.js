@@ -290,6 +290,40 @@
         '<path d="M38 22 H50 M38 28 H48" stroke="#93c5fd" stroke-width="2.6"/>'
       )
     },
+    luna: {
+      punch: svg(
+        '<path d="M8 38 H30" stroke="#fff" stroke-width="9"/><path d="M8 38 H30" stroke="' + O + '" stroke-width="3"/><circle cx="33" cy="37" r="7" fill="#fff" stroke="' + O + '" stroke-width="2.6"/><polygon points="50,22 53,32 62,34 54,40 57,50 48,44 40,50 43,40 36,33 46,32" fill="#17c9ea" stroke="' + O + '" stroke-width="2"/>'
+      ),
+      skill1: svg(
+        '<path d="M44 12 A22 22 0 1 0 52 44 A18 18 0 1 1 44 12 Z" fill="#ffe07a" stroke="' + O + '" stroke-width="2.6"/>'
+      ),
+      skill2: svg(
+        '<rect x="8" y="14" width="48" height="36" rx="4" fill="#f3f6fa" stroke="' + O + '" stroke-width="2.6"/><rect x="8" y="14" width="48" height="10" rx="3" fill="#e2394a" stroke="' + O + '" stroke-width="2.2"/><circle cx="21" cy="37" r="7" fill="#e2394a"/><path d="M18 34 L24 40 M24 34 L18 40" stroke="#fff" stroke-width="2.4"/><path d="M33 34 H48 M33 41 H43" stroke="#64748b" stroke-width="3"/>'
+      ),
+      skill3: svg(
+        '<path d="M18 24 A17 17 0 1 1 16 40" fill="none" stroke="' + O + '" stroke-width="10"/><path d="M18 24 A17 17 0 1 1 16 40" fill="none" stroke="#17c9ea" stroke-width="5.6"/><polygon points="8,26 26,30 21,12" fill="#17c9ea" stroke="' + O + '" stroke-width="2.4"/><text x="33" y="40" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="Consolas,monospace">Z</text>'
+      ),
+      skill4: svg(
+        '<path d="M14 8 L22 22 M32 4 V18 M50 8 L42 22" stroke="#7ae1ff" stroke-width="3.4"/><g transform="translate(4,10) scale(.88)"><path d="M44 12 A22 22 0 1 0 52 44 A18 18 0 1 1 44 12 Z" fill="#ffe07a" stroke="' + O + '" stroke-width="2.6"/></g>'
+      )
+    },
+    lumos: {
+      punch: svg(
+        '<path d="M12 26 Q14 12 34 12 Q54 14 54 26 Q50 42 34 48 Q16 42 12 26 Z" fill="#111114" stroke="#fff" stroke-width="2.6"/><circle cx="27" cy="27" r="5" fill="#fff"/><circle cx="42" cy="27" r="4" fill="#fff"/><path d="M26 37 L31 33 L35 38 L40 33 L44 37" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M54 40 L62 44 M50 48 L56 56" stroke="#ffd60a" stroke-width="3.6"/>'
+      ),
+      skill1: svg(
+        '<path d="M14 54 L36 28" stroke="#a86b36" stroke-width="7"/><rect x="24" y="10" width="32" height="18" rx="3" transform="rotate(40 40 19)" fill="#ffd60a" stroke="' + O + '" stroke-width="2.8"/><path d="M8 20 L16 24 M22 6 L25 14" stroke="#fde047" stroke-width="3"/>'
+      ),
+      skill2: svg(
+        '<path d="M32 34 L10 22 M32 36 L8 38 M32 40 L12 54 M32 34 L54 22 M32 36 L56 38 M32 40 L52 54" stroke="' + O + '" stroke-width="3.4"/><ellipse cx="32" cy="36" rx="17" ry="14" fill="#9be23c" stroke="' + O + '" stroke-width="2.8"/><circle cx="26" cy="31" r="5" fill="#fff" stroke="' + O + '" stroke-width="1.8"/><circle cx="39" cy="31" r="5" fill="#fff" stroke="' + O + '" stroke-width="1.8"/><circle cx="27" cy="32" r="2" fill="' + O + '"/><circle cx="40" cy="32" r="2" fill="' + O + '"/>'
+      ),
+      skill3: svg(
+        '<path d="M4 24 H18 M2 34 H14 M6 44 H18" stroke="#fde047" stroke-width="3"/><polygon points="34,6 54,6 42,27 56,27 24,60 33,36 18,36" fill="#ffd60a" stroke="' + O + '" stroke-width="2.8"/>'
+      ),
+      skill4: svg(
+        '<rect x="6" y="6" width="52" height="16" rx="6" fill="#334155" stroke="' + O + '" stroke-width="2.4"/><polygon points="29,22 38,22 33,33 40,33 26,50 29,38 23,38" fill="#ffd60a" stroke="' + O + '" stroke-width="2"/><g transform="translate(-4,20) scale(.62)"><path d="M32 34 L10 22 M32 36 L8 38 M32 40 L12 54 M32 34 L54 22 M32 36 L56 38 M32 40 L52 54" stroke="' + O + '" stroke-width="3.4"/><ellipse cx="32" cy="36" rx="17" ry="14" fill="#9be23c" stroke="' + O + '" stroke-width="2.8"/><circle cx="26" cy="31" r="5" fill="#fff" stroke="' + O + '" stroke-width="1.8"/><circle cx="39" cy="31" r="5" fill="#fff" stroke="' + O + '" stroke-width="1.8"/><circle cx="27" cy="32" r="2" fill="' + O + '"/><circle cx="40" cy="32" r="2" fill="' + O + '"/></g><g transform="translate(28,22) scale(.62)"><path d="M32 34 L10 22 M32 36 L8 38 M32 40 L12 54 M32 34 L54 22 M32 36 L56 38 M32 40 L52 54" stroke="' + O + '" stroke-width="3.4"/><ellipse cx="32" cy="36" rx="17" ry="14" fill="#9be23c" stroke="' + O + '" stroke-width="2.8"/><circle cx="26" cy="31" r="5" fill="#fff" stroke="' + O + '" stroke-width="1.8"/><circle cx="39" cy="31" r="5" fill="#fff" stroke="' + O + '" stroke-width="1.8"/><circle cx="27" cy="32" r="2" fill="' + O + '"/><circle cx="40" cy="32" r="2" fill="' + O + '"/></g>'
+      )
+    },
     carrot: {
       punch: svg(
         '<line x1="10" y1="54" x2="36" y2="28" stroke="#16a34a" stroke-width="5.5"/>' +

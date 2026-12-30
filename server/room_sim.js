@@ -25,6 +25,8 @@ globalThis.BELUGA_SPRITESHEET = loadSpritesheetJson('beluga');
 globalThis.YASUO_SPRITESHEET = loadSpritesheetJson('yasuo');
 globalThis.REDFAN_SPRITESHEET = loadSpritesheetJson('redfan');
 globalThis.BLUEBIRD_SPRITESHEET = loadSpritesheetJson('bluebird');
+globalThis.LUNA_SPRITESHEET = loadSpritesheetJson('luna');
+globalThis.LUMOS_SPRITESHEET = loadSpritesheetJson('lumos');
 
 const Config = require('../js/config.js');
 const Characters = require('../js/characters.js');
@@ -676,6 +678,15 @@ class RoomSimulation {
               else this.audio.playDumbbellBounce();
             } else {
               if (p.kind === 'egg') {
+                this.vfx.spawnEggSplat(p.x, p.y);
+                this.audio.playEggSplat();
+              } else if (p.kind === 'moon') {
+                this.vfx.spawnHitSpark(p.x, p.y, true, '#ffe07a');
+                this.audio.playReflect();
+              } else if (p.kind === 'errwin') {
+                this.vfx.spawnHitSpark(p.x, p.y, true, '#e2394a');
+                this.audio.playMonitorSmash();
+              } else if (p.kind === 'bug') {
                 this.vfx.spawnEggSplat(p.x, p.y);
                 this.audio.playEggSplat();
               } else if (p.kind === 'coffee') {
